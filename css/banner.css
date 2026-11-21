@@ -1,22 +1,17 @@
 /* ==========================================================================
-   HERO.CSS — Hero banner "Sinh viên 5 Tốt 2026"
-   Gắn vào trang bằng: <link rel="stylesheet" href="./css/hero.css">
-   (đặt SAU root.css và style.css)
-
-   - Mọi class đều bắt đầu bằng "hero-" nên không đụng class cũ của style.css.
-   - Màu / bo góc / chiều cao nút lấy từ token trong root.css
-     (giá trị sau dấu phẩy là dự phòng nếu token chưa có).
+   BANNER.CSS — Hero banner "Sinh viên 5 Tốt 2026"
+   Đặt sau root.css và các stylesheet chung.
+   Giữ bố cục 12 cột, chữ, nút và nhóm 3 ảnh từ CSS gốc.
+   Bổ sung video MP4 làm nền + lớp phủ đen để nội dung nổi bật.
    ========================================================================== */
 
 .hero-banner {
   /* ---- Token riêng của hero ---- */
-  --hero-header-height: 73px;                 /* chiều cao header cố định */
+  --hero-header-height: 73px;
   --hero-page-max-width: 1440px;
   --hero-grid-gap: 24px;
-  --hero-gap-before-buttons: 32px;            /* chiều cao hàng 5 (trống) */
+  --hero-gap-before-buttons: 32px;
 
-  /* Chiều cao 1 dòng chữ tiêu đề = chiều cao khung "SINH VIÊN".
-     Hàng 1 và hàng 7 dùng đúng giá trị này để nhóm ảnh nhô ra trên/dưới. */
   --hero-title-font-size: clamp(2.25rem, 3.6vw, 3.25rem);
   --hero-title-line-height: 1.15;
   --hero-title-line-size: calc(var(--hero-title-font-size) * var(--hero-title-line-height));
@@ -32,44 +27,78 @@
   --hero-radius-card: var(--radius-card, 16px);
   --hero-button-height: var(--button-height, 44px);
 
-  /* Chiều cao: lấp đầy màn hình trừ header 73px.
-     Nếu .site-header đang position: fixed, thêm: margin-top: var(--hero-header-height); */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
   min-height: calc(100vh - var(--hero-header-height));
   min-height: calc(100dvh - var(--hero-header-height));
+
   display: flex;
   align-items: center;
-  background: var(--hero-color-bg);
+
+  /* Màu dự phòng nếu video chưa tải */
+  background: #111;
   font-family: inherit;
+}
+
+/* ---------- Video nền ---------- */
+.hero-banner__video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  pointer-events: none;
+}
+
+/* Lớp phủ đen bán trong suốt trên video */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
 }
 
 /* ---------- Lưới 12 cột, tối đa 1440px, căn giữa ---------- */
 .hero-banner__inner {
+  position: relative;
+  z-index: 2;
+
   width: 100%;
   max-width: var(--hero-page-max-width);
   margin-inline: auto;
+
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--hero-grid-gap);
 }
 
-/* Nội dung chỉ nằm từ cột 2 đến cột 11 (đường lưới 2 → 12);
-   bên trong chia 10 cột: 5 cột chữ + 5 cột ảnh */
+/* Nội dung nằm từ cột 2 đến cột 11 */
 .hero-banner__layout {
   grid-column: 2 / 12;
+
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   column-gap: var(--hero-grid-gap);
-  align-items: stretch;   /* nhóm ảnh cao bằng toàn bộ cột chữ (hàng 1 → hàng 7) */
+  align-items: stretch;
+
   padding-block: 48px;
 }
 
-/* ---------- Cột trái: 7 hàng ----------
-   1. trống (cao = 1 dòng "SINH VIÊN")   2. "SINH VIÊN"   3. "5 TỐT 2026"
-   4. dòng phụ (sát đáy hàng)   5. trống (cố định)   6. nhóm nút
-   7. trống (cao = 1 dòng "SINH VIÊN")
-   => Nhóm ảnh cao hơn chữ phía trên và thấp hơn nút phía dưới đúng 1 khung "SINH VIÊN". */
+/* ---------- Cột trái: 7 hàng ---------- */
 .hero-content {
   grid-column: 1 / 6;
+
   display: grid;
   grid-template-rows:
     var(--hero-title-line-size)
@@ -79,37 +108,54 @@
     var(--hero-gap-before-buttons)
     auto
     var(--hero-title-line-size);
+
   justify-items: start;
+  min-width: 0;
 }
 
-/* Tiêu đề chiếm hàng 2–3; mỗi dòng chữ nằm đúng một hàng (subgrid) */
+/* Tiêu đề */
 .hero-content__title {
   grid-row: 2 / 4;
+
   display: grid;
   grid-template-rows: subgrid;
+
+  margin: 0;
   font-size: var(--hero-title-font-size);
   font-weight: 800;
   line-height: var(--hero-title-line-height);
-  color: var(--hero-color-primary-dark);
+
+  /* Chữ trắng để nổi bật trên video tối */
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
 }
 
-.hero-content__title-line--one { grid-row: 1; }
-.hero-content__title-line--two { grid-row: 2; }
+.hero-content__title-line--one {
+  grid-row: 1;
+}
 
-/* Hàng 4: dòng phụ, căn sát cạnh dưới của hàng */
+.hero-content__title-line--two {
+  grid-row: 2;
+}
+
+/* Dòng phụ */
 .hero-content__subtitle {
   grid-row: 4;
   align-self: end;
+
   margin-top: 12px;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--hero-color-text-muted);
+
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
 
-/* Hàng 6: nhóm nút ngang */
+/* Nhóm nút */
 .hero-content__actions {
   grid-row: 6;
+
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -120,21 +166,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   min-height: var(--hero-button-height);
   padding: 10px 20px;
+
   border: 2px solid var(--hero-color-primary-dark);
   border-radius: var(--hero-radius-button);
+
   font: inherit;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
+
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .hero-button--primary {
   background: var(--hero-color-primary-dark);
-  color: #ffffff;
+  color: #fff;
 }
 
 .hero-button--primary:hover {
@@ -143,30 +193,35 @@
 }
 
 .hero-button--outline {
-  background: transparent;
-  color: var(--hero-color-primary-dark);
+  background: rgba(0, 0, 0, 0.16);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.9);
 }
 
 .hero-button--outline:hover {
-  background: var(--hero-color-primary-dark);
-  color: #ffffff;
+  background: #fff;
+  color: var(--hero-color-primary-dark);
+  border-color: #fff;
 }
 
 .hero-button:focus-visible {
-  outline: 3px solid var(--hero-color-primary);
+  outline: 3px solid #8ecaff;
   outline-offset: 2px;
 }
 
 /* ---------- Cột phải: 3 khung ảnh ---------- */
 .hero-gallery {
   grid-column: 6 / 11;
+  opacity: 0.75;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
   gap: 12px;
+
   width: 100%;
-  align-self: stretch;    /* cao bằng cột chữ, không đặt chiều cao cố định */
+  align-self: stretch;
   min-height: 280px;
+  min-width: 0;
 }
 
 .hero-gallery__item {
@@ -174,23 +229,48 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border: 1px dashed var(--hero-color-placeholder-border);
-  border-radius: var(--hero-radius-card);
+
   font-size: 0.875rem;
   color: var(--hero-color-text-muted);
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--hero-color-placeholder-stripe) 0 8px,
-    var(--hero-color-bg) 8px 16px
-  );
+
+    border: 1.5px solid transparent;
+    border-radius: 18px;
+    background:
+        linear-gradient(transparent, transparent) padding-box,
+        linear-gradient(
+            135deg,
+            #3f7ed0,
+            #979bb5,
+            #0e3a6b,
+            #64b2d6
+        ) border-box;
+    box-sizing: border-box;
+
+  box-shadow: 0 0 17px rgba(233, 222, 243, 0.4);
+
+}
+.hero-gallery__itembed {
+    box-shadow: 0 0 22px rgba(190, 196, 237, 0.65);
 }
 
-.hero-gallery__item--one   { grid-column: 1; grid-row: 1 / span 2; } /* dọc, bên trái */
-.hero-gallery__item--two   { grid-column: 2; grid-row: 1; }         /* ngang, trên */
-.hero-gallery__item--three { grid-column: 2; grid-row: 2; }         /* ngang, dưới */
+.hero-gallery__item--one {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
 
-/* Khi có ảnh thật: <img class="hero-gallery__image" src="..." alt="..."> */
+.hero-gallery__item--two {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.hero-gallery__item--three {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* Ảnh thật trong các khung */
 .hero-gallery__image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -198,26 +278,44 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .hero-banner { --hero-grid-gap: 16px; }
+  .hero-banner {
+    --hero-grid-gap: 16px;
+  }
 }
 
 /* Mobile / tablet dọc: 1 cột */
 @media (max-width: 768px) {
-  .hero-banner { align-items: flex-start; }
+  .hero-banner {
+    align-items: flex-start;
+  }
+
+  .hero-banner__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   .hero-banner__layout {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr;
+
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 32px;
+
     padding: 32px 20px;
   }
 
   .hero-content,
-  .hero-gallery { grid-column: 1 / -1; }
+  .hero-gallery {
+    grid-column: 1 / -1;
+  }
 
-  /* Hàng trống 1 và 7 thu về 0 */
   .hero-content {
-    grid-template-rows: 0 auto auto auto var(--hero-gap-before-buttons) auto 0;
+    grid-template-rows:
+      0
+      auto
+      auto
+      auto
+      var(--hero-gap-before-buttons)
+      auto
+      0;
   }
 
   .hero-content__actions {
@@ -226,5 +324,24 @@
     width: 100%;
   }
 
-  .hero-gallery { height: clamp(280px, 80vw, 440px); }
+  .hero-button {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .hero-gallery {
+    height: clamp(280px, 80vw, 440px);
+    min-height: 0;
+  }
+
+  .hero-banner__video {
+    object-position: center 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-button {
+    transition: none;
+  }
 }

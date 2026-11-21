@@ -49,8 +49,27 @@ h3,h4{margin:0}
 .link-more{display:inline-block;margin-top:var(--space-4);font-weight:var(--fw-bold);color:var(--color-blue-700)}
 .link-more:hover{text-decoration:underline}
 .note{margin:var(--space-4) 0 0;font-size:14px;color:var(--text-muted)}
-.photo-row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap-col-cards);margin-top:var(--space-5)}
-.photo-row .ph{aspect-ratio:4/3;height:auto;border-radius:var(--radius-card);border:1px dashed var(--color-dark-300)}
+/* Nhóm 4 ảnh hoạt động nổi bật */
+.photo-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap-col-cards);
+    margin-top: var(--space-5);
+    align-items: stretch;
+}
+
+/* Ảnh hoạt động nổi bật */
+.photo-row img.ph {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-dark-100);
+    padding: 0;
+    background: transparent;
+}
 
 /* ===== 3. SV5T qua từng năm ===== */
 .year-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-5)}
@@ -155,6 +174,17 @@ h3,h4{margin:0}
 <!-- ================= 1. BANNER ================= -->
 <!-- HERO BANNER -->
 <section class="hero-banner" id="hero">
+  <video
+  class="hero-banner__video"
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="metadata"
+  aria-hidden="true"
+>
+  <source src="./assets/banner.mov">
+</video>
   <div class="hero-banner__inner">
     <div class="hero-banner__layout">
 
@@ -174,9 +204,9 @@ h3,h4{margin:0}
 
       <!-- Cột phải: 3 khung ảnh (thay chữ bằng <img class="hero-gallery__image"> khi có ảnh) -->
       <div class="hero-gallery">
-        <div class="hero-gallery__item hero-gallery__item--one">Ảnh 1</div>
-        <div class="hero-gallery__item hero-gallery__item--two">Ảnh 2</div>
-        <div class="hero-gallery__item hero-gallery__item--three">Ảnh 3</div>
+        <img class="hero-gallery__item hero-gallery__item--one" src="/assets/banner_anh1_letuyenduong_2022.jpg" alt="Ảnh1"/>
+        <img class="hero-gallery__item hero-gallery__item--two" src="assets/banner_2025.jpg" alt="Ảnh2"/>
+        <img class="hero-gallery__item hero-gallery__item--three" src="/assets/sv5t_banner.jpg" alt="Ảnh3"/>
       </div>
 
     </div>
@@ -227,8 +257,26 @@ h3,h4{margin:0}
 
     <h2 style="margin-top:var(--space-8)">Hoạt động nổi bật của phong trào Sinh viên 5 Tốt khoa BIT</h2>
     <div class="photo-row">
-      <div class="ph">Ảnh 1</div><div class="ph">Ảnh 2</div><div class="ph">Ảnh 3</div><div class="ph">Ảnh 4</div>
-    </div>
+    <img class="ph"
+         src="./assets/hdnb_letuyenduong_2022.jpg"
+         alt="Lễ tuyên dương Sinh viên 5 Tốt năm 2022"
+         loading="lazy">
+
+    <img class="ph"
+         src="./assets/hđnb_letuyenduong_2025.jpg"
+         alt="Lễ tuyên dương Sinh viên 5 Tốt năm 2025"
+         loading="lazy">
+
+    <img class="ph"
+         src="./assets/hđnb_talkshow_2025.jpg"
+         alt="Talkshow phong trào Sinh viên 5 Tốt năm 2025"
+         loading="lazy">
+
+    <img class="ph"
+         src="./assets/hdnb_2024.jpg"
+         alt="Hoạt động Sinh viên 5 Tốt năm 2024"
+         loading="lazy">
+</div>
   </div>
 </section>
 
