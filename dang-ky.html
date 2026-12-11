@@ -116,7 +116,7 @@ a{color:var(--primary-color)}
     <div class="tabs" role="tablist" aria-label="Chọn biểu mẫu đăng ký" id="formTabs">
       <button type="button" role="tab" class="tab" id="tab-tracking" data-form="tracking" aria-selected="true" aria-controls="formPanel">Tracking sheet</button>
       <button type="button" role="tab" class="tab" id="tab-hop-thu" data-form="hop-thu" aria-selected="false" aria-controls="formPanel" tabindex="-1">Hộp thư Sinh viên 5 Tốt</button>
-       <button type="button" role="tab" class="tab" id="tab-ho-so" data-form="ho-so" aria-selected="false" aria-controls="formPanel" tabindex="-1">Thu nhận hồ sơ (sẽ sớm cập nhật)</button>
+       <button type="button" role="tab" class="tab" id="tab-ho-so" data-form="ho-so" aria-selected="false" aria-controls="formPanel" tabindex="-1">Thu nhận hồ sơ</button>
     </div>
   </div>
 </section>
@@ -216,7 +216,7 @@ a{color:var(--primary-color)}
 const FORMS = {
   'tracking': {
     label: 'Tracking sheet',
-    url: 'https://docs.google.com/forms/d/e/1FAIpQLSc-MLikKEIx48oV3-ysL42quYFXksWCqLBVSG4ad43-R0CSbQ/viewform',
+    url: '',
     title: 'Hướng dẫn điền Tracking sheet',
     intro: 'Dùng để theo dõi tiến trình rèn luyện của bạn trong năm học 2026.',
     steps: [
@@ -229,7 +229,7 @@ const FORMS = {
   },
   'hop-thu': {
     label: 'Hộp thư Sinh viên 5 Tốt',
-    url: 'https://docs.google.com/forms/d/e/1FAIpQLSenTIO2XU41sW7mgtEr7hkoK_-1Iz2Qbkj_MoTP2j4Xzfym7g/viewform',
+    url: '',
     title: 'Hướng dẫn đăng ký Hộp thư',
     intro: 'Đăng ký để nhận thông tin, thông báo của phong trào Sinh viên 5 Tốt khoa BIT.',
     steps: [
@@ -290,7 +290,7 @@ function showForm(key, updateHash) {
   Object.values(frames).forEach(el => el.hidden = true);
   host.querySelectorAll('.form-missing').forEach(el => el.remove());
   if (!ready(f.url)) {
-    host.insertAdjacentHTML('beforeend', `<div class="form-missing"><div><h4>Biểu mẫu chưa sẵn sàng</h4><p>Biểu mẫu “${f.label}” đang được cập nhật. Vui lòng quay lại sau hoặc liên hệ BTC qua <a href="mailto:doanhoi.bit@ueh.edu.vn">doanhoi.bit@ueh.edu.vn</a>.</p></div></div>`);
+    host.insertAdjacentHTML('beforeend', `<div class="form-missing"><div><h4>Phong trào Sinh viên 5 tốt năm 2027 đang được tiến hành</h4><p>Hành trình phong trào Sinh viên 5 tốt khoa Công nghệ thông tin kinh doanh sẽ sớm quay trở lại, cùng biểu mẫu “${f.label}” đang được cập nhật. Vui lòng quay lại sau hoặc liên hệ BTC qua <a href="mailto:doanhoi.bit@ueh.edu.vn">doanhoi.bit@ueh.edu.vn</a>.</p></div></div>`);
   } else {
     if (!frames[key]) {
       const ifr = document.createElement('iframe');
